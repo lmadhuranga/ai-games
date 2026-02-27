@@ -2,6 +2,8 @@
 
 This repository contains a playable browser car game with automated Playwright control and live frame broadcast over WebSocket.
 
+![Car Game Screenshot](./screenshots/car-game-win.png)
+
 ## Project Layout
 
 - `car-game/` - game source, scripts, and outputs
