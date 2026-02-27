@@ -1,40 +1,36 @@
-# AI Games - Car Game
+# AI Games
 
-This repository contains a playable browser car game with automated Playwright control and live frame broadcast over WebSocket.
+This repository is a workspace for multiple browser-based game projects.
+
+Current games:
+- `car-game/` - lane-driving car game with Playwright automation and WebSocket live viewer
 
 ![Car Game Screenshot](./screenshots/car-game-win.png)
 
-## Project Layout
+## Repository Layout
 
-- `car-game/` - game source, scripts, and outputs
-- `car-game/index.html` - main game page
-- `car-game/game.js` - game logic (canvas)
-- `car-game/live_ws_server.js` - WebSocket frame broadcast server
-- `car-game/viewer.html` - live stream viewer page
+- `car-game/` - first game project
+- `screenshots/` - shared screenshots used in docs
 
-## Prerequisites
+As more games are added, each game should use its own folder (for example: `space-game/`, `puzzle-game/`, etc.).
 
-- Node.js (tested with Node 20)
-- npm
-- Python 3 (for static web server)
-
-## Install
+## Car Game Quick Start
 
 ```bash
 cd /Users/lmadhuranga/Desktop/Coding/ai-games/car-game
 npm install
 ```
 
-## Run the Game
+Run local game:
 
 ```bash
-cd /Users/lmadhuranga/Desktop/Coding/ai-games/car-game
 npm run serve
 ```
 
-Open: `http://127.0.0.1:4173`
+Open:
+- Game: `http://127.0.0.1:4173`
 
-## Live WebSocket Broadcast (Watch Bot Playing)
+## Car Game Live Bot View (WebSocket)
 
 1. Start game server:
 
@@ -43,7 +39,7 @@ cd /Users/lmadhuranga/Desktop/Coding/ai-games/car-game
 npm run serve
 ```
 
-2. Start websocket server:
+2. Start WebSocket broadcast server:
 
 ```bash
 cd /Users/lmadhuranga/Desktop/Coding/ai-games/car-game
@@ -54,16 +50,9 @@ npm run ws:server
 
 `http://127.0.0.1:5050/viewer`
 
-4. Start automated play stream:
+4. Run automated play stream:
 
 ```bash
 cd /Users/lmadhuranga/Desktop/Coding/ai-games/car-game
 npm run ws:play
 ```
-
-## Controls
-
-- Move: `Left/Right` arrows or `A/D`
-- Boost: `Space`
-- Fullscreen toggle: `F`
-- Exit fullscreen: `Esc`
