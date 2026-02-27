@@ -32,6 +32,11 @@ Open:
 
 ## Car Game Live Bot View (WebSocket)
 
+Why WebSocket is included:
+- To stream Playwright gameplay frames in near real time to a browser viewer.
+- To let you watch automated play sessions live instead of only checking saved screenshots after runs.
+- To support future games with the same live-observer flow (bot plays, viewer watches).
+
 1. Start game server:
 
 ```bash
