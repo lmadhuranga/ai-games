@@ -1,0 +1,19 @@
+{
+  "name": "car-game",
+  "version": "1.0.0",
+  "main": "game.js",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "ws:server": "node live_ws_server.js",
+    "ws:play": "\"$HOME/.nvm/versions/node/v20.20.0/bin/node\" \"$HOME/.codex/skills/develop-web-game/scripts/web_game_playwright_client.js\" --url http://127.0.0.1:4173 --actions-file /Users/lmadhuranga/Desktop/Coding/ai-games/car-game/actions-ws-live.json --click-selector \"#start-btn\" --iterations 12 --pause-ms 400 --screenshot-dir /Users/lmadhuranga/Desktop/Coding/ai-games/car-game/output/ws-live",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "playwright": "^1.58.2",
+    "ws": "^8.19.0"
+  }
+}

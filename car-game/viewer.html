@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Play Viewer</title>
+    <style>
+      :root {
+        --ink: #0f1f2f;
+        --panel: #f6fbff;
+        --line: #c4deee;
+        --accent: #0d82d8;
+      }
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #eff8ff, #d5ebfb);
+      }
+      main {
+        max-width: 980px;
+        margin: 18px auto;
+        padding: 0 14px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      #status {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+      #frame {
+        width: 100%;
+        max-width: 960px;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #d9ebf9;
+      }
+      .meta {
+        margin-top: 8px;
+        color: #29465e;
+      }
+      code {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="panel">
+        <h2>Playwright Live View (WebSocket)</h2>
+        <div id="status">Connecting...</div>
+        <img id="frame" alt="Live gameplay frame" />
+        <div class="meta" id="meta">Waiting for frames...</div>
+      </div>
+    </main>
+    <script>
+      const statusEl = document.getElementById('status');
+      const imgEl = document.getElementById('frame');
+      const metaEl = document.getElementById('meta');
+
+      const wsProtocol = location.protocol === 'https:' ? 'wss' : 'ws';
+      const ws = new WebSocket(`${wsProtocol}://${location.host}/ws`);
+
+      ws.addEventListener('open', () => {
+        statusEl.textContent = 'Connected. Waiting for streamed frames...';
+      });
+
+      ws.addEventListener('close', () => {
+        statusEl.textContent = 'Disconnected from stream server.';
+      });
+
+      ws.addEventListener('message', (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === 'status') {
+          statusEl.textContent = `Stream status: ${data.message}`;
+          return;
+        }
+        if (data.type === 'frame') {
+          imgEl.src = data.image;
+          metaEl.innerHTML = `Frame <code>${data.frame}</code> at <code>${data.at}</code> from <code>${data.name}</code>`;
+        }
+      });
+    </script>
+  </body>
+</html>

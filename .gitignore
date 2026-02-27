@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Yarn local metadata
+.yarn/
+
+# Game runtime artifacts
+car-game/node_modules/
+car-game/output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
